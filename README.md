@@ -1,0 +1,58 @@
+# CSM – Claude Session Manager
+
+A terminal app that lists all your Claude Code sessions. Active sessions are at the top, and the rest are sorted by when they were last used. From the list you can resume, rename, delete and search sessions.
+
+```
+ ✻ Claude Session Manager                  2 active · 69 total
+
+    TITLE                     PROJECT       STATUS   LAST USED
+▌ ● csm-java-tui-lanterna     csm           busy     now
+  ● refactor-parser           webshop       idle     16 min ago
+  ○ Sales report from the…    webshop                3 h ago
+```
+
+## Requirements
+
+- Java 25
+- Maven
+
+## Build and run
+
+```sh
+./build.sh   # builds target/csm.jar and runs the tests
+./run.sh     # starts the app, building it first if the jar is missing
+```
+
+## Keys
+
+| Key | Action |
+|---|---|
+| ↑/↓, `j`/`k`, PgUp/PgDn | Navigate |
+| `g`/`G`, Home/End | Jump to top or bottom |
+| Enter | Open the session's actions: Resume, Rename, Delete |
+| `f` or `/` | Search. The list narrows as you type |
+| Esc | Close the menu or clear the search |
+| `q` | Quit |
+
+Running sessions cannot be resumed, renamed or deleted from CSM. Their menu only shows the summary.
+
+## Resume and zellij
+
+- **Outside zellij:** CSM hands the terminal to `claude --resume <id>` in the session's project directory and comes back when Claude exits.
+- **Inside zellij:** The session opens in a new zellij tab, and CSM stays in its own.
+
+## Data
+
+CSM reads Claude Code's files in `~/.claude`:
+
+- `projects/<project>/<session-id>.jsonl`: every session, with title, directory and latest prompt
+- `sessions/<pid>.json`: running sessions. A session only counts as active if its process is alive.
+
+**Rename** appends a `custom-title` line to the session's `.jsonl`, in the same format that `/rename` uses.
+**Delete** moves the session's files to `~/.claude/csm-trash/<timestamp>-<id>/`, keeping their original paths. Nothing is deleted permanently.
+
+> The format of these files is not documented by Anthropic and may change when Claude Code is updated.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
