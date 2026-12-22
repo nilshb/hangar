@@ -1,6 +1,6 @@
 package io.github.nilshb.csm;
 
-import io.github.nilshb.csm.launch.SessionLaunchers;
+import io.github.nilshb.csm.launch.SessionLauncher;
 import io.github.nilshb.csm.session.ClaudeHome;
 import io.github.nilshb.csm.session.SessionRenamer;
 import io.github.nilshb.csm.session.SessionRepository;
@@ -21,7 +21,7 @@ public final class Main {
                 SessionRepository.forClaudeHome(claudeHome),
                 new SessionRenamer(),
                 new SessionTrash(claudeHome, Clock.systemDefaultZone()),
-                SessionLaunchers.forEnvironment(System.getenv()))
+                new SessionLauncher())
                 .run();
     }
 }

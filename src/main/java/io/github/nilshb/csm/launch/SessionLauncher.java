@@ -2,12 +2,13 @@ package io.github.nilshb.csm.launch;
 
 import java.io.IOException;
 
-public interface SessionLauncher {
+public final class SessionLauncher {
 
-    LaunchOutcome launch(ResumeCommand command, TerminalHandover terminal) throws IOException, InterruptedException;
-
-    enum LaunchOutcome {
-        RAN_IN_THIS_TERMINAL,
-        OPENED_IN_NEW_ZELLIJ_TAB
+    public void launch(ResumeCommand command, TerminalHandover terminal) throws IOException, InterruptedException {
+        command.requireExistingWorkingDirectory();
+        ProcessBuilder claude = new ProcessBuilder(command.claudeCommand())
+                .directory(command.workingDirectory().toFile())
+                .inheritIO();
+        terminal.runInForeground(claude);
     }
 }

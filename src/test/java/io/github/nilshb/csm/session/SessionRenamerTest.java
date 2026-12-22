@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.OptionalLong;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -53,7 +54,7 @@ class SessionRenamerTest {
     void refusesBlankNamesAndActiveSessions() {
         Session inactive = onlySession();
         Session active = new Session(inactive.id(), inactive.title(), inactive.cwd(), inactive.lastUsed(),
-                true, inactive.status(), inactive.transcriptFile(), inactive.summary());
+                OptionalLong.of(1), inactive.status(), inactive.transcriptFile(), inactive.summary());
 
         assertThrows(IllegalArgumentException.class, () -> renamer.rename(inactive, "   "));
         assertThrows(IllegalStateException.class, () -> renamer.rename(active, "Nytt navn"));

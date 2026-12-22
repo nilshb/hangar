@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.function.Function;
 import java.util.function.LongPredicate;
 import java.util.stream.Collectors;
@@ -63,9 +64,13 @@ public class SessionRepository {
                 .filter(dir -> !dir.isBlank())
                 .or(() -> transcript.flatMap(Transcript::cwd))
                 .orElse("");
-        return new Session(id, title, cwd, lastUsed(transcript, live), live.isPresent(),
+        return new Session(id, title, cwd, lastUsed(transcript, live), pidOf(live),
                 live.flatMap(LiveSession::status), transcript.map(Transcript::file),
                 transcript.map(Transcript::summary).orElse(SessionSummary.NONE));
+    }
+
+    private static OptionalLong pidOf(Optional<LiveSession> live) {
+        return live.map(session -> OptionalLong.of(session.pid())).orElse(OptionalLong.empty());
     }
 
     private static Instant lastUsed(Optional<Transcript> transcript, Optional<LiveSession> live) {

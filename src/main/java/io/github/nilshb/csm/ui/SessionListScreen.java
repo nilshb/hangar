@@ -14,6 +14,9 @@ import io.github.nilshb.csm.session.Session;
 import io.github.nilshb.csm.session.SessionRenamer;
 import io.github.nilshb.csm.session.SessionRepository;
 import io.github.nilshb.csm.session.SessionTrash;
+import io.github.nilshb.csm.tab.TabMarker;
+import io.github.nilshb.csm.tab.TtyLocator;
+import io.github.nilshb.csm.tab.TtyWriter;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -34,6 +37,8 @@ public final class SessionListScreen implements TerminalHandover {
     private final SessionListView view = new SessionListView();
     private final SessionListRenderer listRenderer = new SessionListRenderer();
     private final OverlayRenderer overlayRenderer = new OverlayRenderer();
+    private final TtyLocator ttyLocator = TtyLocator.onThisMachine();
+    private final TabMarker tabMarker = new TabMarker(TtyWriter.toDevice());
 
     private Terminal terminal;
     private Screen screen;
@@ -55,12 +60,14 @@ public final class SessionListScreen implements TerminalHandover {
         try {
             runEventLoop();
         } finally {
+            tabMarker.restoreAll();
             closeScreen();
         }
     }
 
     @Override
     public void runInForeground(ProcessBuilder process) throws IOException, InterruptedException {
+        tabMarker.restoreAll();
         closeScreen();
         try (InterruptShield ignored = InterruptShield.raise()) {
             process.start().waitFor();
@@ -85,6 +92,7 @@ public final class SessionListScreen implements TerminalHandover {
 
     private void runEventLoop() throws IOException, InterruptedException {
         while (running) {
+            tabMarker.restoreDue(Instant.now());
             boolean changed = refreshSessionsIfDue();
             changed |= handlePendingKeys();
             changed |= screen.doResizeIfNecessary() != null;
@@ -209,16 +217,25 @@ public final class SessionListScreen implements TerminalHandover {
             case RESUME -> resume(session);
             case RENAME -> mode = new Mode.Renaming(session, new TextInput());
             case DELETE -> mode = new Mode.ConfirmingDelete(session);
+            case SHOW_TAB -> showTab(session);
+        }
+    }
+
+    private void showTab(Session session) {
+        mode = new Mode.Browsing();
+        try {
+            tabMarker.mark(ttyLocator.ttyOf(session.pid().orElseThrow()), session.title(), Instant.now());
+            showInfo("Marked the tab of \"" + session.title() + "\"");
+        } catch (IOException | RuntimeException e) {
+            showError("Show tab failed: " + e.getMessage());
         }
     }
 
     private void resume(Session session) throws InterruptedException {
         mode = new Mode.Browsing();
         try {
-            switch (launcher.launch(ResumeCommand.forSession(session), this)) {
-                case OPENED_IN_NEW_ZELLIJ_TAB -> showInfo("Opened \"" + session.title() + "\" in a new zellij tab");
-                case RAN_IN_THIS_TERMINAL -> showInfo("Back from \"" + session.title() + "\"");
-            }
+            launcher.launch(ResumeCommand.forSession(session), this);
+            showInfo("Back from \"" + session.title() + "\"");
         } catch (IOException e) {
             showError("Resume failed: " + e.getMessage());
         }

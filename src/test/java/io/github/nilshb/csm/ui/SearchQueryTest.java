@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -14,7 +15,7 @@ class SearchQueryTest {
 
     private static final Session SESSION = new Session(
             "id", "Salgsrapport mot databasen", "/home/nils/git/webshop-backend",
-            Instant.EPOCH, false, Optional.empty(), Optional.empty(),
+            Instant.EPOCH, OptionalLong.empty(), Optional.empty(), Optional.empty(),
             new SessionSummary(Optional.of("Sjekk av nattlig import"), Optional.of("Hvor mange rader ble lest inn i går?")));
 
     @Test

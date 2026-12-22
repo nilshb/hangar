@@ -29,17 +29,22 @@ A terminal app that lists all your Claude Code sessions. Active sessions are at 
 |---|---|
 | ↑/↓, `j`/`k`, PgUp/PgDn | Navigate |
 | `g`/`G`, Home/End | Jump to top or bottom |
-| Enter | Open the session's actions: Resume, Rename, Delete |
+| Enter | Open the session's actions: Resume, Rename, Delete, or Show tab for a running session |
 | `f` or `/` | Search. The list narrows as you type |
 | Esc | Close the menu or clear the search |
 | `q` | Quit |
 
-Running sessions cannot be resumed, renamed or deleted from CSM. Their menu only shows the summary.
+Running sessions cannot be resumed, renamed or deleted from CSM. Their menu shows the summary and one action, **Show tab**.
 
-## Resume and zellij
+## Show tab
 
-- **Outside zellij:** CSM hands the terminal to `claude --resume <id>` in the session's project directory and comes back when Claude exits.
-- **Inside zellij:** The session opens in a new zellij tab, and CSM stays in its own.
+Show tab helps you find the terminal tab where a running session lives. CSM sets that tab's title to `👉 <session title>` for 4 seconds, then puts the old title back.
+
+It writes the title sequences straight to the session's terminal (`/dev/pts/N`, found through `/proc`), so it only works on Linux. Restoring the old title uses the xterm title stack, which VTE-based terminals such as Ptyxis and GNOME Terminal support. Terminals without it keep the 👉 title until Claude sets a new one. Inside tmux or zellij the title ends up on the multiplexer's pane instead.
+
+## Resume
+
+CSM hands the terminal to `claude --resume <id>` in the session's project directory and comes back when Claude exits.
 
 ## Data
 

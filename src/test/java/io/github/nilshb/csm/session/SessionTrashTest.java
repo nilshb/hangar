@@ -11,6 +11,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -66,7 +67,7 @@ class SessionTrashTest {
     @Test
     void refusesActiveSessions() throws IOException {
         Path transcript = createFile(projectDir.resolve(SESSION_ID + ".jsonl"));
-        Session active = new Session(SESSION_ID, "t", "/a", Instant.EPOCH, true, Optional.empty(), Optional.of(transcript), SessionSummary.NONE);
+        Session active = new Session(SESSION_ID, "t", "/a", Instant.EPOCH, OptionalLong.of(1), Optional.empty(), Optional.of(transcript), SessionSummary.NONE);
 
         assertThrows(IllegalStateException.class, () -> trash.moveToTrash(active));
         assertTrue(Files.exists(transcript));
@@ -81,7 +82,7 @@ class SessionTrashTest {
     }
 
     private static Session inactiveSession(String id, Path transcript) {
-        return new Session(id, "t", "/a", Instant.EPOCH, false, Optional.empty(), Optional.of(transcript), SessionSummary.NONE);
+        return new Session(id, "t", "/a", Instant.EPOCH, OptionalLong.empty(), Optional.empty(), Optional.of(transcript), SessionSummary.NONE);
     }
 
     private static Path createFile(Path file) throws IOException {

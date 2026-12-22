@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -26,6 +27,6 @@ class SessionOrderingTest {
     }
 
     private static Session session(String id, long epochSecond, boolean active) {
-        return new Session(id, id, "/tmp", Instant.ofEpochSecond(epochSecond), active, Optional.empty(), Optional.empty(), SessionSummary.NONE);
+        return new Session(id, id, "/tmp", Instant.ofEpochSecond(epochSecond), active ? OptionalLong.of(1) : OptionalLong.empty(), Optional.empty(), Optional.empty(), SessionSummary.NONE);
     }
 }

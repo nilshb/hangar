@@ -7,9 +7,9 @@ import org.junit.jupiter.api.Test;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ActionMenuTest {
 
@@ -21,13 +21,13 @@ class ActionMenuTest {
     }
 
     @Test
-    void activeSessionOffersNoActions() {
+    void activeSessionOnlyOffersShowTab() {
         ActionMenu menu = new ActionMenu(session(true));
 
         menu.moveSelection(1);
 
-        assertTrue(menu.actions().isEmpty());
-        assertTrue(menu.selectedAction().isEmpty());
+        assertEquals(List.of(SessionAction.SHOW_TAB), menu.actions());
+        assertEquals(Optional.of(SessionAction.SHOW_TAB), menu.selectedAction());
     }
 
     @Test
@@ -40,6 +40,6 @@ class ActionMenuTest {
     }
 
     private static Session session(boolean active) {
-        return new Session("id", "t", "/a", Instant.EPOCH, active, Optional.empty(), Optional.empty(), SessionSummary.NONE);
+        return new Session("id", "t", "/a", Instant.EPOCH, active ? OptionalLong.of(1) : OptionalLong.empty(), Optional.empty(), Optional.empty(), SessionSummary.NONE);
     }
 }

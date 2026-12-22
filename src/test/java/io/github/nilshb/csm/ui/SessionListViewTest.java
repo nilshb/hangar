@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -54,6 +55,6 @@ class SessionListViewTest {
     }
 
     private static Session session(String title) {
-        return new Session(title, title, "/a", Instant.EPOCH, false, Optional.empty(), Optional.empty(), SessionSummary.NONE);
+        return new Session(title, title, "/a", Instant.EPOCH, OptionalLong.empty(), Optional.empty(), Optional.empty(), SessionSummary.NONE);
     }
 }
