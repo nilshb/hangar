@@ -2,4 +2,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mvn -q clean package "$@"
-echo "Built target/csm.jar"
+echo "Built target/hangar.jar"
