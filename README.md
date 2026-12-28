@@ -1,7 +1,7 @@
 # Hangar
 
 [![Build](https://github.com/nilshb/hangar/actions/workflows/build.yml/badge.svg)](https://github.com/nilshb/hangar/actions/workflows/build.yml)
-[![Version](https://img.shields.io/github/v/tag/nilshb/hangar)](https://github.com/nilshb/hangar/releases)
+[![Version](https://img.shields.io/github/v/release/nilshb/hangar?label=version)](https://github.com/nilshb/hangar/releases)
 
 *Session hangar for Claude Code*
 
