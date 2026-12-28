@@ -1,5 +1,8 @@
 # Hangar
 
+[![Build](https://github.com/nilshb/hangar/actions/workflows/build.yml/badge.svg)](https://github.com/nilshb/hangar/actions/workflows/build.yml)
+[![Version](https://img.shields.io/github/v/tag/nilshb/hangar)](https://github.com/nilshb/hangar/releases)
+
 *Session hangar for Claude Code*
 
 A terminal app that lists all your Claude Code sessions. Active sessions are at the top, and the rest are sorted by when they were last used. From the list you can resume, rename, delete and search sessions.
